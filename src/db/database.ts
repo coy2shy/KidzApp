@@ -144,7 +144,15 @@ export async function updateUser(user: UserProfile): Promise<void> {
 
 export async function deleteUser(id: string): Promise<void> {
   const database = await initDatabase();
-  await database.runAsync('DELETE FROM users WHERE id = ?', [id]);
+  // Explicit deletes for user-owned rows (in addition to ON DELETE CASCADE,
+  // which requires PRAGMA foreign_keys = ON on this connection).
+  await database.withTransactionAsync(async () => {
+    await database.runAsync('DELETE FROM activity_progress WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM achievements WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM daily_stats WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM learning_path_progress WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM users WHERE id = ?', [id]);
+  });
 }
 
 // Activity progress operations

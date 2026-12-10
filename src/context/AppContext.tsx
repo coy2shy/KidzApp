@@ -1,7 +1,7 @@
 // src/context/AppContext.tsx
 import React, { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
 import { AppState, UserProfile, UserSettings } from '@/types';
-import { getAllUsers, createUser, updateUser, deleteUser, initWebStorage } from '@/db/storage';
+import { getAllUsers, createUser, updateUser, deleteUser as deleteUserFromStorage, clearAllData, initWebStorage } from '@/db/storage';
 import { v4 as uuidv4 } from 'uuid';
 
 type Action =
@@ -64,6 +64,7 @@ const AppContext = createContext<{
   addNewUser: (data: Omit<UserProfile, 'id' | 'createdAt' | 'lastActiveAt' | 'settings'> & { settings?: Partial<UserSettings> }) => Promise<UserProfile>;
   updateCurrentUser: (updates: Partial<UserProfile>) => Promise<void>;
   deleteUser: (id: string) => Promise<void>;
+  resetAllData: () => Promise<void>;
   completeOnboarding: () => Promise<void>;
   completeSetup: () => Promise<void>;
 } | null>(null);
@@ -160,8 +161,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const deleteUser = async (id: string) => {
-    await deleteUser(id);
+    await deleteUserFromStorage(id);
     dispatch({ type: 'REMOVE_USER', payload: id });
+  };
+
+  const resetAllData = async () => {
+    await clearAllData();
+    dispatch({ type: 'HYDRATE', payload: initialState });
   };
 
   const completeOnboarding = async () => {
@@ -180,6 +186,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       addNewUser,
       updateCurrentUser,
       deleteUser,
+      resetAllData,
       completeOnboarding,
       completeSetup,
     }}>

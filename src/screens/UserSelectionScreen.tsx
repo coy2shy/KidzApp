@@ -87,12 +87,6 @@ export default function UserSelectionScreen({ navigation }: { navigation: any })
     }
   };
 
-  const handleDeleteUser = (userId: string) => {
-    const { deleteUser } = require('@/context/AppContext').useApp.getState();
-    // In a real app, you'd confirm before deleting
-    // For now, just navigate to a screen that handles this
-  };
-
   return (
     <View style={styles.container}>
       {/* Animated Background */}

@@ -60,8 +60,22 @@ export async function updateUserWeb(user: UserProfile): Promise<void> {
 
 export async function deleteUserWeb(id: string): Promise<void> {
   const users = getFromStorage<UserProfile[]>(STORAGE_KEYS.USERS, []);
-  const filtered = users.filter(u => u.id !== id);
-  setToStorage(STORAGE_KEYS.USERS, filtered);
+  setToStorage(STORAGE_KEYS.USERS, users.filter(u => u.id !== id));
+
+  const progress = getFromStorage<ActivityProgress[]>(STORAGE_KEYS.ACTIVITY_PROGRESS, []);
+  setToStorage(STORAGE_KEYS.ACTIVITY_PROGRESS, progress.filter(p => p.userId !== id));
+
+  const achievements = getFromStorage<any[]>(STORAGE_KEYS.ACHIEVEMENTS, []);
+  setToStorage(
+    STORAGE_KEYS.ACHIEVEMENTS,
+    achievements.filter(a => a.userId !== id && !(typeof a.id === 'string' && a.id.startsWith(id)))
+  );
+
+  const dailyStats = getFromStorage<any[]>(STORAGE_KEYS.DAILY_STATS, []);
+  setToStorage(STORAGE_KEYS.DAILY_STATS, dailyStats.filter(s => s.userId !== id));
+
+  const pathProgress = getFromStorage<any[]>(STORAGE_KEYS.LEARNING_PATH_PROGRESS, []);
+  setToStorage(STORAGE_KEYS.LEARNING_PATH_PROGRESS, pathProgress.filter(p => p.userId !== id));
 }
 
 // Activity progress

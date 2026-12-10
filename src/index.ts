@@ -9,7 +9,6 @@ export * from './db/database';
 export * from './db/schema';
 export * from './utils/helpers';
 export * from './utils/storage';
-export { default as AppNavigator } from './navigation/AppNavigator';
 
 // Components
 export { ActivityCard } from './components/ActivityCard';
