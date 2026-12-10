@@ -15,6 +15,7 @@ import { CategoryRow } from '@/components/CategoryRow';
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 import { UserProfile } from '@/types';
+import { router } from 'expo-router';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -103,13 +104,13 @@ export default function HomeScreen() {
                 title: 'Reading Adventures',
                 description: 'Master phonics and early reading',
                 grade: user?.grade || 'prek',
-                activities: ['abc-trace-1', 'phonics-match-1', 'sight-words-1'],
+                activities: ['abc-trace', 'phonics-match', 'sight-words'],
                 completedCount: 2,
                 totalCount: 8,
                 color: theme.colors.primary[500],
                 gradient: theme.gradients.primary,
               }}
-              onPress={() => {}}
+              onPress={() => router.push('/(tabs)/activities')}
             />
           </View>
 
@@ -140,7 +141,7 @@ export default function HomeScreen() {
             >
               <ActivityCard
                 activity={{
-                  id: 'abc-trace-1',
+                  id: 'abc-trace',
                   title: 'Letter Tracing',
                   description: 'Trace letters A-Z with fun animations',
                   category: 'abc',
@@ -154,11 +155,11 @@ export default function HomeScreen() {
                   rewards: { stars: 3, coins: 10 },
                 }}
                 progress={{ 
-                  id: 'p1', userId: 'u1', activityId: 'abc-trace-1', 
+                  id: 'p1', userId: 'u1', activityId: 'abc-trace', 
                   completed: true, score: 100, starsEarned: 3, timeSpent: 5, 
                   completedAt: new Date(), attempts: 1, bestScore: 100 
                 }}
-                onPress={() => {}}
+                onPress={() => router.push({ pathname: '/activity-detail/[id]', params: { id: 'abc-trace' } })}
               />
               <ActivityCard
                 activity={{
@@ -180,11 +181,11 @@ export default function HomeScreen() {
                   completed: false, score: 0, starsEarned: 0, timeSpent: 0, 
                   attempts: 0, bestScore: 0 
                 }}
-                onPress={() => {}}
+                onPress={() => router.push({ pathname: '/activity-detail/[id]', params: { id: 'count-1-10' } })}
               />
               <ActivityCard
                 activity={{
-                  id: 'phonics-match-1',
+                  id: 'phonics-match',
                   title: 'Sound Match',
                   description: 'Match pictures to beginning sounds',
                   category: 'reading',
@@ -198,15 +199,15 @@ export default function HomeScreen() {
                   rewards: { stars: 4, coins: 20 },
                 }}
                 progress={{ 
-                  id: 'p3', userId: 'u1', activityId: 'phonics-match-1', 
+                  id: 'p3', userId: 'u1', activityId: 'phonics-match', 
                   completed: true, score: 95, starsEarned: 4, timeSpent: 8, 
                   completedAt: new Date(), attempts: 1, bestScore: 95 
                 }}
-                onPress={() => {}}
+                onPress={() => router.push({ pathname: '/activity-detail/[id]', params: { id: 'phonics-match' } })}
               />
               <ActivityCard
                 activity={{
-                  id: 'shape-puzzle-1',
+                  id: 'shape-puzzle',
                   title: 'Shape Puzzles',
                   description: 'Fit shapes into the right spots',
                   category: 'logic',
@@ -220,11 +221,11 @@ export default function HomeScreen() {
                   rewards: { stars: 3, coins: 15 },
                 }}
                 progress={{ 
-                  id: 'p4', userId: 'u1', activityId: 'shape-puzzle-1', 
+                  id: 'p4', userId: 'u1', activityId: 'shape-puzzle', 
                   completed: false, score: 0, starsEarned: 0, timeSpent: 0, 
                   attempts: 0, bestScore: 0 
                 }}
-                onPress={() => {}}
+                onPress={() => router.push({ pathname: '/activity-detail/[id]', params: { id: 'shape-puzzle' } })}
               />
             </ScrollView>
           </View>

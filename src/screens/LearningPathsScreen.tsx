@@ -1,5 +1,6 @@
 // src/screens/LearningPathsScreen.tsx
 import React from 'react';
+import { router } from 'expo-router';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from 'react-native-reanimated';
@@ -166,7 +167,7 @@ function PathItem({ path, index }: { path: { id: string; title: string; descript
     >
       <LearningPathCard
         path={path}
-        onPress={() => {}}
+        onPress={() => router.push('/(tabs)/activities')}
       />
     </Animated.View>
   );

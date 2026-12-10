@@ -11,6 +11,7 @@ import { ActivityCard } from '@/components/ActivityCard';
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 import { Activity } from '@/types';
+import { router } from 'expo-router';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -198,7 +199,7 @@ function ActivityListItem({ activity, index, progress }: { activity: Activity; i
       <ActivityCard
         activity={activity}
         progress={progress}
-        onPress={() => {}}
+        onPress={() => router.push({ pathname: '/activity-detail/[id]', params: { id: activity.id } })}
         size="medium"
       />
     </Animated.View>

@@ -6,8 +6,10 @@ import Animated, {
   withTiming,
   withSpring,
   withDelay,
+  withRepeat,
   Easing,
   interpolate,
+  makeMutable,
   SharedValue,
 } from 'react-native-reanimated';
 import { Dimensions } from 'react-native';
@@ -68,18 +70,8 @@ export function useLoopAnimation(initialValue = 0, toValue = 1, duration = 1000,
     if (isRunning.current) return;
     isRunning.current = true;
 
-    const loop = () => {
-      anim.value = withTiming(toValue, { duration, easing }, (finished) => {
-        if (finished && isRunning.current) {
-          anim.value = withTiming(initialValue, { duration: 0 }, () => {
-            loop();
-          });
-        }
-      });
-    };
-
-    loop();
-  }, [anim, initialValue, toValue, duration, easing]);
+    anim.value = withRepeat(withTiming(toValue, { duration, easing }), -1, false);
+  }, [anim, toValue, duration, easing]);
 
   const stop = useCallback(() => {
     isRunning.current = false;
@@ -91,11 +83,13 @@ export function useLoopAnimation(initialValue = 0, toValue = 1, duration = 1000,
 
 // Staggered animations for lists
 export function useStaggeredLoop(count: number, baseDelay = 100, duration = 400) {
-  const animations: SharedValue<number>[] = [];
+  const animationsRef = useRef<SharedValue<number>[] | null>(null);
 
-  for (let i = 0; i < count; i++) {
-    animations.push(useSharedValue(0));
+  if (!animationsRef.current || animationsRef.current.length !== Math.max(0, count)) {
+    animationsRef.current = Array.from({ length: Math.max(0, count) }, () => makeMutable(0));
   }
+
+  const animations = animationsRef.current;
 
   const start = useCallback((staggerDelay = baseDelay) => {
     animations.forEach((anim, index) => {
@@ -197,19 +191,11 @@ export function usePulse(minScale = 1, maxScale = 1.1, duration = 1000) {
     if (isRunning.current) return;
     isRunning.current = true;
 
-    const loop = () => {
-      anim.value = withTiming(maxScale, { duration: duration / 2, easing: Easing.inOut(Easing.cubic) }, (finished) => {
-        if (finished && isRunning.current) {
-          anim.value = withTiming(minScale, { duration: duration / 2, easing: Easing.inOut(Easing.cubic) }, (f2) => {
-            if (f2 && isRunning.current) {
-              loop();
-            }
-          });
-        }
-      });
-    };
-
-    loop();
+    anim.value = withRepeat(
+      withTiming(maxScale, { duration: duration / 2, easing: Easing.inOut(Easing.cubic) }),
+      -1,
+      true
+    );
   }, [anim, minScale, maxScale, duration]);
 
   const stop = useCallback(() => {
@@ -273,10 +259,10 @@ export function useConfetti() {
 
   if (!particlesRef.current) {
     particlesRef.current = Array.from({ length: 50 }, () => ({
-      x: useSharedValue(0),
-      y: useSharedValue(0),
-      rotation: useSharedValue(0),
-      opacity: useSharedValue(1),
+      x: makeMutable(0),
+      y: makeMutable(0),
+      rotation: makeMutable(0),
+      opacity: makeMutable(1),
     }));
   }
 

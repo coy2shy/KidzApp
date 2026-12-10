@@ -1,7 +1,7 @@
 // src/components/Cloud.tsx
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, Easing } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withRepeat, Easing } from 'react-native-reanimated';
 import { Dimensions } from 'react-native';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -24,14 +24,12 @@ export function Cloud({ style, size = 'medium', speed = 30000, opacity = 0.5 }: 
   }[size];
 
   React.useEffect(() => {
-    const animate = () => {
-      translateX.value = withTiming(SCREEN_WIDTH + 100, { duration: speed, easing: Easing.linear }, () => {
-        translateX.value = -sizes.width;
-        animate();
-      });
-    };
-    animate();
-  }, [speed, sizes.width]);
+    translateX.value = withRepeat(
+      withTiming(SCREEN_WIDTH + 100, { duration: speed, easing: Easing.linear }),
+      -1,
+      false
+    );
+  }, [speed, translateX]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: translateX.value }],

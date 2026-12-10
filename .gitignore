@@ -5,3 +5,23 @@ dist/
 android/local.properties
 *.log
 view.json
+view.err
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+credentials.json
+*.p12
+*.keystore
+*.jks
+
+# Build artifacts
+*.apk
+*.aab
+android/build/
+ios/build/
+
+# IDE / OS junk
+.idea/
+.DS_Store

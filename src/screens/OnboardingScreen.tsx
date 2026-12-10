@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Image, ScrollView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing, interpolate } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { useApp } from '@/context/AppContext';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
@@ -92,10 +93,10 @@ export default function OnboardingScreen() {
       setIsTransitioning(true);
       fadeAnim.value = withTiming(0, { duration: 200, easing: Easing.in(Easing.cubic) }, () => {
         scaleAnim.value = withSpring(0.95, { damping: 15, stiffness: 150 });
-        setCurrentSlide(currentSlide + 1);
+        scheduleOnRN(setCurrentSlide, currentSlide + 1);
         fadeAnim.value = withTiming(1, { duration: 300, easing: Easing.out(Easing.cubic) });
         scaleAnim.value = withSpring(1, { damping: 15, stiffness: 150 });
-        setIsTransitioning(false);
+        scheduleOnRN(setIsTransitioning, false);
       });
     } else {
       completeOnboarding();
@@ -107,9 +108,9 @@ export default function OnboardingScreen() {
     
     setIsTransitioning(true);
     fadeAnim.value = withTiming(0, { duration: 200 }, () => {
-      setCurrentSlide(currentSlide - 1);
+      scheduleOnRN(setCurrentSlide, currentSlide - 1);
       fadeAnim.value = withTiming(1, { duration: 300 });
-      setIsTransitioning(false);
+      scheduleOnRN(setIsTransitioning, false);
     });
   };
 

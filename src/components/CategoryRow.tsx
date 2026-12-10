@@ -1,5 +1,6 @@
 // src/components/CategoryRow.tsx
 import React from 'react';
+import { router } from 'expo-router';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing, interpolate } from 'react-native-reanimated';
@@ -43,7 +44,7 @@ function CategoryCardItem({ category, index }: { category: Category; index: numb
     >
       <TouchableOpacity
         activeOpacity={0.9}
-        onPress={() => {}}
+        onPress={() => router.push('/(tabs)/activities')}
         style={styles.cardTouch}
       >
         <LinearGradient

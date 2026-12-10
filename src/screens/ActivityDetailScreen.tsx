@@ -20,6 +20,7 @@ import { useAudio } from '@/hooks/useAudio';
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 import { Activity, ActivityContent } from '@/types';
+import { router } from 'expo-router';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -130,6 +131,113 @@ const ACTIVITY_DATA: Record<string, Activity> = {
     },
     rewards: { stars: 4, coins: 20, badge: 'phonics-pro' },
   },
+  'abc-match': {
+    id: 'abc-match', title: 'Letter Match', description: 'Match uppercase and lowercase letters', category: 'abc', grade: 'prek', difficulty: 'easy', estimatedMinutes: 6, icon: '🔤', color: theme.colors.primary[500], gradient: theme.gradients.primary,
+    content: { type: 'match', data: { pairs: [
+      { sound: 'A', image: 'a', word: 'a' }, { sound: 'B', image: 'b', word: 'b' }, { sound: 'C', image: 'c', word: 'c' }, { sound: 'D', image: 'd', word: 'd' },
+    ] }, instructions: 'Match the uppercase letter to its lowercase pair!' },
+    rewards: { stars: 3, coins: 10 },
+  },
+  'phonics-sounds': {
+    id: 'phonics-sounds', title: 'Phonics Sounds', description: 'Learn letter sounds with audio', category: 'abc', grade: 'k', difficulty: 'easy', estimatedMinutes: 8, icon: '🔊', color: theme.colors.primary[500], gradient: theme.gradients.primary,
+    content: { type: 'match', data: { pairs: [
+      { sound: '/a/', image: '🍎', word: 'Apple' }, { sound: '/m/', image: '🌙', word: 'Moon' }, { sound: '/s/', image: '☀️', word: 'Sun' }, { sound: '/f/', image: '🐸', word: 'Frog' },
+    ] }, instructions: 'Listen to the sound and tap the matching picture!' },
+    rewards: { stars: 4, coins: 15 },
+  },
+  'count-11-20': {
+    id: 'count-11-20', title: 'Count 11-20', description: 'Continue counting to 20', category: 'math', grade: 'k', difficulty: 'medium', estimatedMinutes: 8, icon: '🔢', color: theme.colors.success[500], gradient: theme.gradients.success as string[],
+    content: { type: 'count', data: { questions: [
+      { objects: '⭐'.repeat(11), answer: 11, options: [10, 11, 12, 13] },
+      { objects: '🍎'.repeat(14), answer: 14, options: [12, 14, 15, 16] },
+      { objects: '🚗'.repeat(17), answer: 17, options: [15, 17, 18, 20] },
+      { objects: '🐶'.repeat(20), answer: 20, options: [18, 19, 20, 21] },
+    ] }, instructions: 'Count all the objects!' },
+    rewards: { stars: 4, coins: 20 },
+  },
+  'addition-basics': {
+    id: 'addition-basics', title: 'Basic Addition', description: 'Learn to add with visual aids', category: 'math', grade: 'grade1', difficulty: 'medium', estimatedMinutes: 10, icon: '➕', color: theme.colors.success[500], gradient: theme.gradients.success as string[],
+    content: { type: 'count', data: { questions: [
+      { objects: '🍎🍎 + 🍎🍎🍎', answer: 5, options: [4, 5, 6, 7] },
+      { objects: '⭐⭐⭐⭐ + ⭐⭐', answer: 6, options: [5, 6, 7, 8] },
+      { objects: '🚗🚗 + 🚗🚗🚗🚗', answer: 6, options: [4, 6, 7, 9] },
+      { objects: '🐶 + 🐶🐶🐶🐶🐶', answer: 6, options: [5, 6, 7, 8] },
+    ] }, instructions: 'Add the two groups and tap the answer!' },
+    rewards: { stars: 4, coins: 25 },
+  },
+  'shapes-geometry': {
+    id: 'shapes-geometry', title: 'Shapes & Geometry', description: 'Identify and sort 2D and 3D shapes', category: 'math', grade: 'k', difficulty: 'easy', estimatedMinutes: 6, icon: '🔷', color: theme.colors.success[500], gradient: theme.gradients.success as string[],
+    content: { type: 'match', data: { pairs: [
+      { sound: 'circle', image: '🔴', word: 'Circle' }, { sound: 'square', image: '🟦', word: 'Square' }, { sound: 'triangle', image: '🔺', word: 'Triangle' }, { sound: 'star', image: '⭐', word: 'Star' },
+    ] }, instructions: 'Find the shape that matches!' },
+    rewards: { stars: 3, coins: 15 },
+  },
+  'sight-words': {
+    id: 'sight-words', title: 'Sight Words', description: 'Practice common reading words', category: 'reading', grade: 'k', difficulty: 'easy', estimatedMinutes: 8, icon: '📖', color: theme.colors.accent[500], gradient: theme.gradients.accent as string[],
+    content: { type: 'match', data: { pairs: [
+      { sound: 'the', image: '🌞', word: 'the' }, { sound: 'and', image: '🐱', word: 'and' }, { sound: 'is', image: '✨', word: 'is' }, { sound: 'you', image: '👉', word: 'you' },
+    ] }, instructions: 'Tap the picture word that matches!' },
+    rewards: { stars: 4, coins: 20 },
+  },
+  'phonics-blends': {
+    id: 'phonics-blends', title: 'Phonics Blends', description: 'Blend sounds to read words', category: 'reading', grade: 'grade1', difficulty: 'medium', estimatedMinutes: 10, icon: '🔤', color: theme.colors.accent[500], gradient: theme.gradients.accent as string[],
+    content: { type: 'trace', data: { letters: ['bl', 'cl', 'fl', 'gr', 'st'] }, instructions: 'Trace each blend and say it out loud!' },
+    rewards: { stars: 5, coins: 30 },
+  },
+  'story-time': {
+    id: 'story-time', title: 'Story Time', description: 'Read along with interactive stories', category: 'reading', grade: 'grade1', difficulty: 'medium', estimatedMinutes: 12, icon: '📚', color: theme.colors.accent[500], gradient: theme.gradients.accent as string[],
+    content: { type: 'match', data: { pairs: [
+      { sound: 'cat', image: '🐱', word: 'Cat' }, { sound: 'dog', image: '🐶', word: 'Dog' }, { sound: 'bird', image: '🐦', word: 'Bird' }, { sound: 'fish', image: '🐠', word: 'Fish' },
+    ] }, instructions: 'Help tell the story: tap the animal in each sentence!' },
+    rewards: { stars: 5, coins: 35 },
+  },
+  'pattern-complete': {
+    id: 'pattern-complete', title: 'Complete Patterns', description: 'Finish visual and number patterns', category: 'logic', grade: 'grade1', difficulty: 'medium', estimatedMinutes: 8, icon: '🧩', color: theme.colors.purple[500], gradient: theme.gradients.purple,
+    content: { type: 'match', data: { pairs: [
+      { sound: '🔴🟦', image: '🔴', word: 'Red circle' }, { sound: '⭐🌙', image: '⭐', word: 'Star' }, { sound: '🐶🐱', image: '🐶', word: 'Dog' }, { sound: '🍎🍌', image: '🍎', word: 'Apple' },
+    ] }, instructions: 'What comes next in the pattern?' },
+    rewards: { stars: 4, coins: 20 },
+  },
+  'memory-match': {
+    id: 'memory-match', title: 'Memory Match', description: 'Flip cards to find matching pairs', category: 'logic', grade: 'prek', difficulty: 'easy', estimatedMinutes: 6, icon: '🧠', color: theme.colors.purple[500], gradient: theme.gradients.purple,
+    content: { type: 'match', data: { pairs: [
+      { sound: 'lion', image: '🦁', word: 'Lion' }, { sound: 'panda', image: '🐼', word: 'Panda' }, { sound: 'owl', image: '🦉', word: 'Owl' }, { sound: 'frog', image: '🐸', word: 'Frog' },
+    ] }, instructions: 'Find the matching pair!' },
+    rewards: { stars: 3, coins: 15 },
+  },
+  'sequence-order': {
+    id: 'sequence-order', title: 'Sequence Order', description: 'Put events in the right order', category: 'logic', grade: 'grade2', difficulty: 'medium', estimatedMinutes: 9, icon: '📋', color: theme.colors.purple[500], gradient: theme.gradients.purple,
+    content: { type: 'match', data: { pairs: [
+      { sound: 'first', image: '🌱', word: 'Seed' }, { sound: 'grow', image: '🌿', word: 'Sprout' }, { sound: 'flower', image: '🌸', word: 'Flower' }, { sound: 'fruit', image: '🍎', word: 'Fruit' },
+    ] }, instructions: 'Tap what happens next!' },
+    rewards: { stars: 4, coins: 25 },
+  },
+  'drawing-fun': {
+    id: 'drawing-fun', title: 'Drawing Fun', description: 'Create art with guided tutorials', category: 'creativity', grade: 'prek', difficulty: 'easy', estimatedMinutes: 10, icon: '🎨', color: theme.colors.secondary[500], gradient: theme.gradients.secondary,
+    content: { type: 'trace', data: { letters: ['🎨', '✏️', '🖍️', '🖌️'] }, instructions: 'Trace along and create your art!' },
+    rewards: { stars: 3, coins: 15 },
+  },
+  'music-maker': {
+    id: 'music-maker', title: 'Music Maker', description: 'Compose simple melodies', category: 'creativity', grade: 'k', difficulty: 'easy', estimatedMinutes: 8, icon: '🎵', color: theme.colors.secondary[500], gradient: theme.gradients.secondary,
+    content: { type: 'match', data: { pairs: [
+      { sound: 'piano', image: '🎹', word: 'Piano' }, { sound: 'guitar', image: '🎸', word: 'Guitar' }, { sound: 'drum', image: '🥁', word: 'Drum' }, { sound: 'violin', image: '🎻', word: 'Violin' },
+    ] }, instructions: 'Listen and find the instrument!' },
+    rewards: { stars: 4, coins: 20 },
+  },
+  'animals-world': {
+    id: 'animals-world', title: 'World Animals', description: 'Learn about animals from around the world', category: 'world', grade: 'grade1', difficulty: 'easy', estimatedMinutes: 10, icon: '🦁', color: theme.colors.info, gradient: ['#06B6D4', '#22D3EE'],
+    content: { type: 'match', data: { pairs: [
+      { sound: 'elephant', image: '🐘', word: 'Elephant' }, { sound: 'giraffe', image: '🦒', word: 'Giraffe' }, { sound: 'penguin', image: '🐧', word: 'Penguin' }, { sound: 'koala', image: '🐨', word: 'Koala' },
+    ] }, instructions: 'Find each animal!' },
+    rewards: { stars: 4, coins: 25 },
+  },
+  'shape-puzzle': {
+    id: 'shape-puzzle', title: 'Shape Puzzles', description: 'Fit shapes into the right spots', category: 'logic', grade: 'prek', difficulty: 'medium', estimatedMinutes: 6, icon: '🧩', color: theme.colors.purple[500], gradient: theme.gradients.purple,
+    content: { type: 'match', data: { pairs: [
+      { sound: 'square', image: '🟪', word: 'Square' }, { sound: 'circle', image: '🟠', word: 'Circle' }, { sound: 'triangle', image: '🟢', word: 'Triangle' }, { sound: 'diamond', image: '🔷', word: 'Diamond' },
+    ] }, instructions: 'Fit each shape into its matching spot!' },
+    rewards: { stars: 3, coins: 15 },
+  },
 };
 
 interface RootStackParamList {
@@ -154,6 +262,7 @@ export default function ActivityDetailScreen({ route }: Props) {
   const [showCelebration, setShowCelebration] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
   const startTimeRef = useRef(Date.now());
+  const completedRef = useRef(false);
   
   const fadeAnim = useSharedValue(0);
   const slideAnim = useSharedValue(30);
@@ -183,7 +292,7 @@ export default function ActivityDetailScreen({ route }: Props) {
   }, []);
 
   React.useEffect(() => {
-    progressAnim.value = withTiming((currentStep + 1) / getTotalSteps(activity), { duration: 400, easing: Easing.out(Easing.cubic) });
+    progressAnim.value = withTiming(Math.min(1, (currentStep + 1) / getTotalSteps(activity)), { duration: 400, easing: Easing.out(Easing.cubic) });
   }, [currentStep, activity]);
 
   React.useEffect(() => {
@@ -208,6 +317,8 @@ export default function ActivityDetailScreen({ route }: Props) {
   }));
 
   const handleAnswer = (correct: boolean) => {
+    if (completedRef.current) return;
+
     if (correct) {
       playSound('correct');
       setScore(s => s + 10);
@@ -229,6 +340,9 @@ export default function ActivityDetailScreen({ route }: Props) {
   };
 
   const completeActivity = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+
     const earnedStars = calculateStars(score, activity);
     setStarsEarned(earnedStars);
     setIsComplete(true);
@@ -250,9 +364,9 @@ export default function ActivityDetailScreen({ route }: Props) {
   };
 
   function getTotalSteps(act: Activity) {
-    if (act.content.type === 'trace') return act.content.data.letters.length;
-    if (act.content.type === 'count') return act.content.data.questions.length;
-    if (act.content.type === 'match') return act.content.data.pairs.length;
+    if (act.content.type === 'trace') return act.content.data.letters?.length || 1;
+    if (act.content.type === 'count') return act.content.data.questions?.length || 1;
+    if (act.content.type === 'match') return act.content.data.pairs?.length || 1;
     return 1;
   }
 
@@ -279,8 +393,10 @@ export default function ActivityDetailScreen({ route }: Props) {
   };
 
   const renderTracingActivity = () => {
-    const letters = activity.content.data.letters;
+    const letters = activity.content.data.letters ?? [];
     const currentLetter = letters[currentStep];
+
+    if (!currentLetter) return renderDefaultActivity();
     
     return (
       <View style={styles.activityContent}>
@@ -318,8 +434,10 @@ export default function ActivityDetailScreen({ route }: Props) {
   };
 
   const renderCountingActivity = () => {
-    const questions = activity.content.data.questions;
+    const questions = activity.content.data.questions ?? [];
     const currentQuestion = questions[currentStep];
+
+    if (!currentQuestion) return renderDefaultActivity();
     
     return (
       <View style={styles.activityContent}>
@@ -332,7 +450,7 @@ export default function ActivityDetailScreen({ route }: Props) {
         </View>
         
         <View style={styles.countOptions}>
-          {currentQuestion.options.map((opt: number, i: number) => (
+          {(currentQuestion.options ?? []).map((opt: number, i: number) => (
             <TouchableOpacity
               key={i}
               onPress={() => handleAnswer(opt === currentQuestion.answer)}
@@ -348,8 +466,10 @@ export default function ActivityDetailScreen({ route }: Props) {
   };
 
   const renderMatchingActivity = () => {
-    const pairs = activity.content.data.pairs;
+    const pairs = activity.content.data.pairs ?? [];
     const currentPair = pairs[currentStep];
+
+    if (!currentPair) return renderDefaultActivity();
     
     return (
       <View style={styles.activityContent}>
@@ -409,7 +529,7 @@ export default function ActivityDetailScreen({ route }: Props) {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={() => router.back()}
             style={styles.backButton}
           >
             <Text style={{ fontSize: 24 }}>←</Text>
