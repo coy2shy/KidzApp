@@ -1,19 +1,16 @@
 // src/screens/ParentDashboardScreen.tsx
-import React, { useState, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions, Switch, FlatList, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
 import { useRouter } from 'expo-router';
 import { ParentGate } from '@/components/ParentGate';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
 import { useStaggeredAnimations, useFadeIn } from '@/hooks/useAnimations';
-import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
-import { UserProfile, ActivityProgress, DailyStats } from '@/types';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+import { UserProfile } from '@/types';
 
 export default function ParentDashboardScreen() {
   const { state, deleteUser, resetAllData } = useApp();
@@ -100,6 +97,9 @@ export default function ParentDashboardScreen() {
           <TouchableOpacity
             onPress={() => router.back()}
             style={styles.backButton}
+            accessibilityRole="button"
+            accessibilityLabel="Back"
+            accessibilityHint="Double tap to go back"
           >
             <Text style={{ fontSize: 24 }}>←</Text>
           </TouchableOpacity>
@@ -109,6 +109,9 @@ export default function ParentDashboardScreen() {
           <TouchableOpacity
             onPress={() => setShowAddChild(true)}
             style={styles.addChildButton}
+            accessibilityRole="button"
+            accessibilityLabel="Add child profile"
+            accessibilityHint="Double tap to add a new child profile"
           >
             <Text style={{ fontSize: 24 }}>+</Text>
           </TouchableOpacity>
@@ -135,6 +138,9 @@ export default function ParentDashboardScreen() {
             <TouchableOpacity
               onPress={() => setShowAddChild(true)}
               style={styles.addChildSelectorItem}
+              accessibilityRole="button"
+              accessibilityLabel="Add child profile"
+              accessibilityHint="Double tap to add a new child profile"
             >
               <View style={styles.addChildSelectorAvatar}>
                 <Text style={{ fontSize: 24 }}>+</Text>
@@ -151,7 +157,13 @@ export default function ParentDashboardScreen() {
             {children.map((child) => (
               <View key={child.id} style={styles.profileRow}>
                 <Text style={styles.profileRowName}>{child.avatar} {child.name}</Text>
-                <TouchableOpacity onPress={() => handleDeleteProfile(child)} style={styles.deleteButton}>
+                <TouchableOpacity
+                  onPress={() => handleDeleteProfile(child)}
+                  style={styles.deleteButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Delete ${child.name}'s profile`}
+                  accessibilityHint="Double tap to delete this profile and all progress"
+                >
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 </TouchableOpacity>
               </View>
@@ -160,7 +172,13 @@ export default function ParentDashboardScreen() {
               <Text style={styles.profileRowName}>No profiles yet</Text>
             )}
           </View>
-          <TouchableOpacity onPress={handleResetAllData} style={styles.resetButton}>
+          <TouchableOpacity
+            onPress={handleResetAllData}
+            style={styles.resetButton}
+            accessibilityRole="button"
+            accessibilityLabel="Reset all data"
+            accessibilityHint="Double tap to delete all profiles and progress. This cannot be undone"
+          >
             <Text style={styles.resetButtonText}>Reset All Data</Text>
           </TouchableOpacity>
         </View>
@@ -179,6 +197,9 @@ export default function ParentDashboardScreen() {
                       styles.timeRangeTab,
                       timeRange === range && styles.timeRangeTabSelected,
                     ]}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${range.charAt(0).toUpperCase() + range.slice(1)} view${timeRange === range ? ', selected' : ''}`}
+                    accessibilityHint="Double tap to change time range"
                   >
                     <Text style={[
                       styles.timeRangeTabText,
@@ -356,6 +377,9 @@ function ChildSelectorItem({ child, index, selectedChild, onSelect }: { child: a
       <TouchableOpacity
         onPress={() => onSelect(child)}
         activeOpacity={0.9}
+        accessibilityRole="button"
+        accessibilityLabel={`${child.name}${selectedChild?.id === child.id ? ', selected' : ''}`}
+        accessibilityHint="Double tap to select this child"
       >
         <View style={[
           styles.childSelectorAvatar,

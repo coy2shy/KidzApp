@@ -1,14 +1,12 @@
 // src/screens/ActivitiesScreen.tsx
 import React, { useState, useMemo } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions, FlatList, TextInput } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions, TextInput } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
 import { useStaggeredAnimations, useFadeIn } from '@/hooks/useAnimations';
 import { ActivityCard } from '@/components/ActivityCard';
-import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 import { Activity } from '@/types';
 import { router } from 'expo-router';
@@ -176,6 +174,9 @@ function CategoryTabItem({ cat, index, selectedCategory, onSelect }: { cat: { id
       <TouchableOpacity
         onPress={() => onSelect(cat.id)}
         activeOpacity={0.9}
+        accessibilityRole="button"
+        accessibilityLabel={`${cat.label} category${selectedCategory === cat.id ? ', selected' : ''}`}
+        accessibilityHint="Double tap to filter activities"
       >
         <Text style={[
           styles.categoryTabText,

@@ -1,8 +1,8 @@
 // src/screens/ProfileScreen.tsx
-import React, { useState, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, Dimensions, Switch, TextInput } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch, TextInput } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing, interpolate } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
 import { useRouter } from 'expo-router';
 import { theme } from '@/styles/theme';
@@ -10,8 +10,6 @@ import { globalStyles } from '@/styles/global';
 import { useStaggeredAnimations, useFadeIn } from '@/hooks/useAnimations';
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 interface Achievement {
   id: string;
@@ -37,7 +35,6 @@ export default function ProfileScreen() {
   const { state, updateCurrentUser } = useApp();
   const router = useRouter();
   const user = state.currentUser;
-  const [showSettings, setShowSettings] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(user?.name || '');
   
@@ -47,17 +44,6 @@ export default function ProfileScreen() {
   const scrollY = useSharedValue(0);
 
   const { start: startStagger } = useStaggeredAnimations(ACHIEVEMENTS.length, 60, 300);
-
-  React.useEffect(() => {
-    fadeAnim.value = withDelay(100, withTiming(1, { duration: 500, easing: Easing.out(Easing.cubic) }));
-    slideAnim.value = withDelay(100, withTiming(0, { duration: 600, easing: Easing.out(Easing.cubic) }));
-    startStagger();
-  }, [fadeAnim, slideAnim, startStagger]);
-
-  const containerStyle = useAnimatedStyle(() => ({
-    opacity: fadeAnim.value,
-    transform: [{ translateY: slideAnim.value }],
-  }));
 
   const totalStars = 127;
   const currentStreak = 7;
@@ -246,7 +232,13 @@ export default function ProfileScreen() {
                 onChange={() => {}}
                 showChevron
               />
-              <TouchableOpacity onPress={() => router.push('/user-selection')} style={styles.settingRow}>
+              <TouchableOpacity
+                onPress={() => router.push('/user-selection')}
+                style={styles.settingRow}
+                accessibilityRole="button"
+                accessibilityLabel="Switch Profile"
+                accessibilityHint="Double tap to change the active learning profile"
+              >
                 <View style={styles.settingIcon}>
                   <Text style={{ fontSize: 22 }}>👤</Text>
                 </View>
@@ -264,6 +256,9 @@ export default function ProfileScreen() {
             <TouchableOpacity
               onPress={() => router.push('/parent-dashboard')}
               style={styles.parentCard}
+              accessibilityRole="button"
+              accessibilityLabel="Parent Dashboard"
+              accessibilityHint="Double tap to open parent dashboard with progress tracking and profile management"
             >
               <LinearGradient
                 colors={theme.gradients.magical as unknown as readonly [string, string, ...string[]]}
@@ -392,6 +387,9 @@ function SettingRow({ title, subtitle, icon, value, onChange, showChevron = fals
           onValueChange={onChange}
           thumbColor={value ? theme.colors.primary[500] : theme.colors.border}
           trackColor={{ false: theme.colors.border, true: theme.colors.primary[200] }}
+          accessibilityLabel={title}
+          accessibilityHint={`${subtitle}. ${value ? 'Enabled' : 'Disabled'}`}
+          accessibilityRole="switch"
         />
       )}
     </View>
