@@ -19,7 +19,9 @@ credentials.json
 # Build artifacts
 *.apk
 *.aab
+android/
 android/build/
+ios/
 ios/build/
 
 # IDE / OS junk
