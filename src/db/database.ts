@@ -1,7 +1,7 @@
 // src/db/database.ts
 import * as SQLite from 'expo-sqlite';
-import { SCHEMA, getAllMigrations } from './schema';
-import { UserProfile, ActivityProgress, Achievement, DailyStats, LearningPath } from '@/types';
+import { getAllMigrations } from './schema';
+import { UserProfile, ActivityProgress, Achievement, DailyStats } from '@/types';
 import { generateId } from '@/utils/id';
 
 let db: SQLite.SQLiteDatabase | null = null;

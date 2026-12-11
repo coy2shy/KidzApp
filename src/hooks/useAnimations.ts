@@ -1,6 +1,6 @@
 // src/hooks/useAnimations.ts
 import { useRef, useCallback, useEffect } from 'react';
-import Animated, {
+import {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
@@ -12,9 +12,6 @@ import Animated, {
   makeMutable,
   SharedValue,
 } from 'react-native-reanimated';
-import { Dimensions } from 'react-native';
-
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 // Spring animation hook
 export function useSpringAnimation(initialValue = 0, config?: { damping?: number; stiffness?: number; mass?: number }) {
