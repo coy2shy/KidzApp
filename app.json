@@ -44,8 +44,7 @@
           "microphonePermission": false
         }
       ],
-      "expo-video",
-      "./plugins/withMinifyDisabled"
+      "expo-video"
     ],
     "scheme": "kidzapp",
     "extra": {
