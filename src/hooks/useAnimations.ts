@@ -139,6 +139,10 @@ export function useFadeIn(duration = 300, delay = 0) {
     anim.value = withDelay(delay, withTiming(1, { duration, easing: Easing.out(Easing.cubic) }));
   }, [anim, duration, delay]);
 
+  useEffect(() => {
+    start();
+  }, [start]);
+
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: anim.value,
   }));

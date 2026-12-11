@@ -1,7 +1,7 @@
 // src/db/storage.ts
 import { Platform } from 'react-native';
 import { UserProfile, ActivityProgress, Achievement, DailyStats } from '@/types';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '@/utils/id';
 
 // Web storage implementation using localStorage
 const STORAGE_KEYS = {
@@ -176,7 +176,7 @@ export async function setAppSettingWeb(key: string, value: string): Promise<void
 export async function addToSyncQueueWeb(operation: string, tableName: string, recordId: string, data: any): Promise<void> {
   const queue = getFromStorage<any[]>(STORAGE_KEYS.SYNC_QUEUE, []);
   queue.push({
-    id: uuidv4(),
+    id: generateId(),
     operation,
     table_name: tableName,
     record_id: recordId,

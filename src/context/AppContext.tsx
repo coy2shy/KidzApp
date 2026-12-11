@@ -1,8 +1,8 @@
 // src/context/AppContext.tsx
-import React, { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, useState, ReactNode } from 'react';
 import { AppState, UserProfile, UserSettings } from '@/types';
 import { getAllUsers, createUser, updateUser, deleteUser as deleteUserFromStorage, clearAllData, initWebStorage } from '@/db/storage';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '@/utils/id';
 
 type Action =
   | { type: 'SET_USERS'; payload: UserProfile[] }
@@ -59,6 +59,7 @@ function reducer(state: AppState, action: Action): AppState {
 
 const AppContext = createContext<{
   state: AppState;
+  hydrated: boolean;
   dispatch: React.Dispatch<Action>;
   selectUser: (user: UserProfile) => Promise<void>;
   addNewUser: (data: Omit<UserProfile, 'id' | 'createdAt' | 'lastActiveAt' | 'settings'> & { settings?: Partial<UserSettings> }) => Promise<UserProfile>;
@@ -71,6 +72,7 @@ const AppContext = createContext<{
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
+  const [hydrated, setHydrated] = useState(false);
 
   // Hydrate from database on mount
   useEffect(() => {
@@ -98,8 +100,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
           )[0];
           dispatch({ type: 'SET_CURRENT_USER', payload: lastActive });
         }
+        if (mounted) setHydrated(true);
       } catch (error) {
         console.error('Failed to hydrate app state:', error);
+        if (mounted) setHydrated(true);
       }
     }
     
@@ -126,7 +130,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     
     const now = new Date();
     const newUser: UserProfile = {
-      id: uuidv4(),
+      id: generateId(),
       name: data.name,
       avatar: data.avatar,
       age: data.age,
@@ -181,6 +185,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return (
     <AppContext.Provider value={{
       state,
+      hydrated,
       dispatch,
       selectUser,
       addNewUser,

@@ -54,14 +54,14 @@ export default function UserSelectionScreen({ navigation }: { navigation: any })
     navigation.reset({ index: 0, routes: [{ name: '(tabs)' }] });
   };
 
-  const handleAddProfile = () => {
-    if (newUserName.trim()) {
+  const handleAddProfile = async (name = newUserName, grade = newUserGrade, avatar = newUserAvatar) => {
+    if (name.trim()) {
       const now = new Date();
       const newUser: UserProfile = {
         id: `user_${Date.now()}`,
-        name: newUserName.trim(),
-        grade: newUserGrade,
-        avatar: newUserAvatar,
+        name: name.trim(),
+        grade,
+        avatar,
         age: 5,
         createdAt: now,
         lastActiveAt: now,
@@ -81,9 +81,16 @@ export default function UserSelectionScreen({ navigation }: { navigation: any })
           lastActive: Date.now(),
         },
       };
-      addNewUser(newUser);
+      try {
+        await addNewUser(newUser);
+      } catch (error) {
+        console.error('Failed to create profile:', error);
+      }
       setNewUserName('');
       setShowAddProfile(false);
+      if (!editingUser) {
+        navigation.reset({ index: 0, routes: [{ name: '(tabs)' }] });
+      }
     }
   };
 
@@ -303,7 +310,7 @@ function ProfileModal({
       setNewUserName(name);
       setNewUserGrade(grade);
       setNewUserAvatar(avatar);
-      onSave();
+      onSave(name, grade, avatar);
     }
   };
 

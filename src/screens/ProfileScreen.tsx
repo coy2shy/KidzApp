@@ -246,6 +246,16 @@ export default function ProfileScreen() {
                 onChange={() => {}}
                 showChevron
               />
+              <TouchableOpacity onPress={() => router.push('/user-selection')} style={styles.settingRow}>
+                <View style={styles.settingIcon}>
+                  <Text style={{ fontSize: 22 }}>👤</Text>
+                </View>
+                <View style={styles.settingContent}>
+                  <Text style={styles.settingTitle}>Switch Profile</Text>
+                  <Text style={styles.settingSubtitle}>Change the active learning profile</Text>
+                </View>
+                <Text style={{ fontSize: 18, color: theme.colors.textMuted }}>→</Text>
+              </TouchableOpacity>
             </View>
           </View>
 
@@ -418,9 +428,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     overflow: 'hidden',
   },
-  scrollContent: {
-    flex: 1,
-  },
+  scrollContent: {},
   header: {
     position: 'absolute',
     top: 0,

@@ -2,7 +2,7 @@
 import * as SQLite from 'expo-sqlite';
 import { SCHEMA, getAllMigrations } from './schema';
 import { UserProfile, ActivityProgress, Achievement, DailyStats, LearningPath } from '@/types';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '@/utils/id';
 
 let db: SQLite.SQLiteDatabase | null = null;
 
@@ -344,7 +344,7 @@ export async function saveDailyStats(userId: string, stats: DailyStats): Promise
       `INSERT INTO daily_stats (id, user_id, date, minutes_spent, activities_completed, stars_earned, streak)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
-        uuidv4(),
+        generateId(),
         userId,
         stats.date,
         stats.minutesSpent,
