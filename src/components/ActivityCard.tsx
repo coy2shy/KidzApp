@@ -1,8 +1,8 @@
 // src/components/ActivityCard.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import Animated, { useSharedValue } from 'react-native-reanimated';
 import { Activity, ActivityProgress } from '@/types';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
@@ -41,6 +41,9 @@ export function ActivityCard({ activity, progress, onPress, size = 'medium' }: A
       onPressOut={onPressOut}
       activeOpacity={1}
       style={[styles.card, { width: dimensions.width, height: dimensions.height }]}
+      accessibilityRole="button"
+      accessibilityLabel={`${activity.title}, ${activity.description}. Estimated ${activity.estimatedMinutes} minutes. ${completed ? 'Completed' : 'Not completed'}`}
+      accessibilityHint="Double tap to start activity"
     >
       <Animated.View style={[styles.cardInner, scaleStyle, bounceStyle]}>
         {/* Gradient Background */}

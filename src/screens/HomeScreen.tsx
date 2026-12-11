@@ -1,8 +1,8 @@
 // src/screens/HomeScreen.tsx
 import React, { useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, Dimensions, TouchableOpacity, Image } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing, interpolate } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
@@ -17,8 +17,6 @@ import { Cloud } from '@/components/Cloud';
 import { UserProfile } from '@/types';
 import { router } from 'expo-router';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-
 export default function HomeScreen() {
   const { state, updateCurrentUser } = useApp();
   const user = state.currentUser;
@@ -27,7 +25,7 @@ export default function HomeScreen() {
   const headerHeight = useSharedValue(280);
   
   const { start: startStagger } = useStaggeredAnimations(4, 100, 500);
-  const { scaleAnim, opacityAnim, start: startBounce } = useBounceIn(600, 200);
+  const { start: startBounce } = useBounceIn(600, 200);
 
   useEffect(() => {
     startStagger();

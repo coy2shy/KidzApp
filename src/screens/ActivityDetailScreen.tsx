@@ -1,6 +1,6 @@
 // src/screens/ActivityDetailScreen.tsx
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   useSharedValue,
@@ -19,7 +19,7 @@ import { useBounceIn, useConfetti } from '@/hooks/useAnimations';
 import { useAudio } from '@/hooks/useAudio';
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
-import { Activity, ActivityContent } from '@/types';
+import { Activity } from '@/types';
 import { router } from 'expo-router';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -240,17 +240,12 @@ const ACTIVITY_DATA: Record<string, Activity> = {
   },
 };
 
-interface RootStackParamList {
-  ActivityDetail: { activityId: string };
-  [key: string]: any;
-}
-
 interface Props {
   route: { params: { activityId: string } };
 }
 
 export default function ActivityDetailScreen({ route }: Props) {
-  const { state, updateCurrentUser } = useApp();
+  const { state } = useApp();
   const { playSound, playMusic, stopMusic } = useAudio();
   const activity = ACTIVITY_DATA[route.params.activityId] || ACTIVITY_DATA['abc-trace'];
   const user = state.currentUser;

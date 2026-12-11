@@ -1,6 +1,6 @@
 // src/components/GreetingHeader.tsx
 import React, { useState } from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from 'react-native-reanimated';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';

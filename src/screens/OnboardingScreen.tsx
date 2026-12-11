@@ -1,8 +1,8 @@
 // src/screens/OnboardingScreen.tsx
-import React, { useState, useEffect, useMemo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Image, ScrollView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing, interpolate } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withSpring, Easing, interpolate } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useApp } from '@/context/AppContext';
 import { theme } from '@/styles/theme';
@@ -66,11 +66,10 @@ const ONBOARDING_SLIDES: OnboardingSlide[] = [
 ];
 
 export default function OnboardingScreen() {
-  const { completeOnboarding, addNewUser } = useApp();
+  const { completeOnboarding } = useApp();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   
-  const pageAnim = useSharedValue(0);
   const fadeAnim = useSharedValue(1);
   const scaleAnim = useSharedValue(1);
 
@@ -206,6 +205,9 @@ export default function OnboardingScreen() {
                 onPress={prevSlide}
                 style={styles.navButtonBack}
                 disabled={isTransitioning}
+                accessibilityRole="button"
+                accessibilityLabel="Back"
+                accessibilityHint="Double tap to go to previous slide"
               >
                 <Text style={styles.navButtonBackText}>← Back</Text>
               </TouchableOpacity>
@@ -219,6 +221,9 @@ export default function OnboardingScreen() {
               ]}
               disabled={isTransitioning}
               activeOpacity={0.9}
+              accessibilityRole="button"
+              accessibilityLabel={currentSlide === ONBOARDING_SLIDES.length - 1 ? "Let's Start" : 'Next'}
+              accessibilityHint={currentSlide === ONBOARDING_SLIDES.length - 1 ? "Double tap to finish onboarding and create profile" : 'Double tap to go to next slide'}
             >
               <Text style={styles.navButtonNextText}>
                 {currentSlide === ONBOARDING_SLIDES.length - 1 ? "Let's Start! 🚀" : 'Next →'}
@@ -232,6 +237,9 @@ export default function OnboardingScreen() {
       <TouchableOpacity
         onPress={() => completeOnboarding()}
         style={styles.skipButton}
+        accessibilityRole="button"
+        accessibilityLabel="Skip onboarding"
+        accessibilityHint="Double tap to skip onboarding and create profile directly"
       >
         <Text style={styles.skipText}>Skip for now</Text>
       </TouchableOpacity>

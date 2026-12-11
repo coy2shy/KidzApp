@@ -1,17 +1,15 @@
 // src/screens/UserSelectionScreen.tsx
-import React, { useState, useEffect, useMemo } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions, ScrollView, TextInput, Keyboard } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing, interpolate } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing, interpolate } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
-import { useStaggeredAnimations, useFadeIn, useScaleOnPress, useSlideUp } from '@/hooks/useAnimations';
+import { useStaggeredAnimations, useFadeIn, useSlideUp } from '@/hooks/useAnimations';
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 import { UserProfile } from '@/types';
-
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 // Grade type matching UserProfile
 type GradeLevel = 'prek' | 'k' | 'grade1' | 'grade2' | 'grade3' | 'grade4' | 'grade5';
@@ -183,6 +181,9 @@ function UserCardItem({ user, index, onStartLearning, onEdit }: { user: UserProf
         onPress={() => onStartLearning(user)}
         activeOpacity={0.9}
         style={styles.userCardTouch}
+        accessibilityRole="button"
+        accessibilityLabel={`${user.name}, ${user.grade.toUpperCase()}, ${user.stats.totalStars} stars, ${user.stats.streak} day streak`}
+        accessibilityHint="Double tap to start learning"
       >
         <View style={styles.userAvatarContainer}>
           <Text style={styles.userAvatar}>{user.avatar}</Text>
@@ -210,6 +211,9 @@ function UserCardItem({ user, index, onStartLearning, onEdit }: { user: UserProf
         onPress={() => onEdit(user)}
         style={styles.userCardEdit}
         activeOpacity={0.7}
+        accessibilityRole="button"
+        accessibilityLabel={`Edit ${user.name}'s profile`}
+        accessibilityHint="Double tap to edit this profile"
       >
         <Text style={{ fontSize: 20 }}>✏️</Text>
       </TouchableOpacity>
@@ -228,6 +232,9 @@ function AddUserCardItem({ userCount, onAdd }: { userCount: number; onAdd: () =>
         onPress={onAdd}
         activeOpacity={0.9}
         style={styles.addUserCardTouch}
+        accessibilityRole="button"
+        accessibilityLabel="Add new profile"
+        accessibilityHint="Double tap to create a new learning profile"
       >
         <View style={styles.addUserIcon}>
           <Text style={{ fontSize: 36 }}>+</Text>
@@ -254,6 +261,9 @@ function EmptyStateItem({ onAddProfile }: { onAddProfile: () => void }) {
       <TouchableOpacity
         onPress={onAddProfile}
         style={styles.emptyStateButton}
+        accessibilityRole="button"
+        accessibilityLabel="Create profile"
+        accessibilityHint="Double tap to create your first learning profile"
       >
         <LinearGradient
           colors={theme.gradients.primary as unknown as readonly [string, string, ...string[]]}

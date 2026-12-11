@@ -61,6 +61,9 @@ export function LearningPathCard({ path, onPress }: LearningPathCardProps) {
       onPressOut={handlePressOut}
       activeOpacity={1}
       style={styles.card}
+      accessibilityRole="button"
+      accessibilityLabel={`${path.title}, ${path.grade} level. ${path.completedCount} of ${path.totalCount} activities completed, ${Math.round((path.completedCount / path.totalCount) * 100)} percent progress`}
+      accessibilityHint="Double tap to view learning path"
     >
       <Animated.View style={[animatedStyle, styles.cardInner]}>
         <LinearGradient

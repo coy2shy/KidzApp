@@ -2,14 +2,12 @@
 import React from 'react';
 import { router } from 'expo-router';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
 import { useStaggeredAnimations, useFadeIn } from '@/hooks/useAnimations';
 import { LearningPathCard } from '@/components/LearningPathCard';
-import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -96,8 +94,6 @@ const LEARNING_PATHS: LearningPath[] = [
 ];
 
 export default function LearningPathsScreen() {
-  const { state } = useApp();
-  
   const fadeAnim = useSharedValue(0);
   const slideAnim = useSharedValue(20);
 
