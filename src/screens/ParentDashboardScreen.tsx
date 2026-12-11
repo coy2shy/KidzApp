@@ -1,9 +1,11 @@
 // src/screens/ParentDashboardScreen.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions, Switch, FlatList } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Dimensions, Switch, FlatList, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
+import { useRouter } from 'expo-router';
+import { ParentGate } from '@/components/ParentGate';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
 import { useStaggeredAnimations, useFadeIn } from '@/hooks/useAnimations';
@@ -14,7 +16,9 @@ import { UserProfile, ActivityProgress, DailyStats } from '@/types';
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export default function ParentDashboardScreen() {
-  const { state } = useApp();
+  const { state, deleteUser, resetAllData } = useApp();
+  const router = useRouter();
+  const [unlocked, setUnlocked] = useState(false);
   const [selectedChild, setSelectedChild] = useState<UserProfile | null>(state.users[0] || null);
   const [timeRange, setTimeRange] = useState<'week' | 'month' | 'year'>('week');
   const [showAddChild, setShowAddChild] = useState(false);
@@ -37,6 +41,49 @@ export default function ParentDashboardScreen() {
 
   const children = state.users;
 
+  const handleDeleteProfile = (user: UserProfile) => {
+    Alert.alert(
+      'Delete Profile',
+      `Delete ${user.name}'s profile and all of their progress? This cannot be undone.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            await deleteUser(user.id);
+            if (selectedChild?.id === user.id) {
+              const remaining = state.users.filter(u => u.id !== user.id);
+              setSelectedChild(remaining[0] || null);
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  const handleResetAllData = () => {
+    Alert.alert(
+      'Reset All Data',
+      'This will delete ALL profiles and progress. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Reset',
+          style: 'destructive',
+          onPress: async () => {
+            await resetAllData();
+            setSelectedChild(null);
+          },
+        },
+      ]
+    );
+  };
+
+  if (!unlocked) {
+    return <ParentGate onUnlock={() => setUnlocked(true)} onCancel={() => router.back()} />;
+  }
+
   return (
     <View style={styles.container}>
       {/* Animated Background */}
@@ -51,7 +98,7 @@ export default function ParentDashboardScreen() {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={() => router.back()}
             style={styles.backButton}
           >
             <Text style={{ fontSize: 24 }}>←</Text>
@@ -95,6 +142,27 @@ export default function ParentDashboardScreen() {
               <Text style={styles.addChildSelectorText}>Add</Text>
             </TouchableOpacity>
           </ScrollView>
+        </View>
+
+        {/* Manage Profiles & Data (behind parent gate) */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Profiles &amp; Data</Text>
+          <View style={styles.settingsCard}>
+            {children.map((child) => (
+              <View key={child.id} style={styles.profileRow}>
+                <Text style={styles.profileRowName}>{child.avatar} {child.name}</Text>
+                <TouchableOpacity onPress={() => handleDeleteProfile(child)} style={styles.deleteButton}>
+                  <Text style={styles.deleteButtonText}>Delete</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+            {children.length === 0 && (
+              <Text style={styles.profileRowName}>No profiles yet</Text>
+            )}
+          </View>
+          <TouchableOpacity onPress={handleResetAllData} style={styles.resetButton}>
+            <Text style={styles.resetButtonText}>Reset All Data</Text>
+          </TouchableOpacity>
         </View>
 
         {/* Overview Stats */}
@@ -929,5 +997,41 @@ const styles = StyleSheet.create({
   modalButtonText: {
     ...globalStyles.textButton,
     fontSize: 17,
+  },
+  profileRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: theme.spacing[3],
+  },
+  profileRowName: {
+    ...globalStyles.textBody,
+    color: theme.colors.text,
+    fontWeight: theme.typography.fontWeights.semibold,
+    flex: 1,
+  },
+  deleteButton: {
+    backgroundColor: theme.colors.error,
+    borderRadius: theme.borderRadius.full,
+    paddingVertical: theme.spacing[2],
+    paddingHorizontal: theme.spacing[4],
+  },
+  deleteButtonText: {
+    ...globalStyles.textButton,
+    color: theme.colors.surface,
+    fontSize: 14,
+  },
+  resetButton: {
+    marginTop: theme.spacing[3],
+    borderRadius: theme.borderRadius.full,
+    borderWidth: 2,
+    borderColor: theme.colors.error,
+    paddingVertical: theme.spacing[3],
+    alignItems: 'center',
+  },
+  resetButtonText: {
+    ...globalStyles.textButton,
+    color: theme.colors.error,
+    fontSize: 15,
   },
 });

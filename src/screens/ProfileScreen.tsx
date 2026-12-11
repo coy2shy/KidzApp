@@ -4,6 +4,7 @@ import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, Dimensions
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, withSpring, Easing, interpolate } from 'react-native-reanimated';
 import { useApp } from '@/context/AppContext';
+import { useRouter } from 'expo-router';
 import { theme } from '@/styles/theme';
 import { globalStyles } from '@/styles/global';
 import { useStaggeredAnimations, useFadeIn } from '@/hooks/useAnimations';
@@ -34,6 +35,7 @@ const ACHIEVEMENTS: Achievement[] = [
 
 export default function ProfileScreen() {
   const { state, updateCurrentUser } = useApp();
+  const router = useRouter();
   const user = state.currentUser;
   const [showSettings, setShowSettings] = useState(false);
   const [editingName, setEditingName] = useState(false);
@@ -244,13 +246,23 @@ export default function ProfileScreen() {
                 onChange={() => {}}
                 showChevron
               />
+              <TouchableOpacity onPress={() => router.push('/user-selection')} style={styles.settingRow}>
+                <View style={styles.settingIcon}>
+                  <Text style={{ fontSize: 22 }}>👤</Text>
+                </View>
+                <View style={styles.settingContent}>
+                  <Text style={styles.settingTitle}>Switch Profile</Text>
+                  <Text style={styles.settingSubtitle}>Change the active learning profile</Text>
+                </View>
+                <Text style={{ fontSize: 18, color: theme.colors.textMuted }}>→</Text>
+              </TouchableOpacity>
             </View>
           </View>
 
           {/* Parent Section */}
           <View style={styles.section}>
             <TouchableOpacity
-              onPress={() => {}}
+              onPress={() => router.push('/parent-dashboard')}
               style={styles.parentCard}
             >
               <LinearGradient
@@ -416,9 +428,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     overflow: 'hidden',
   },
-  scrollContent: {
-    flex: 1,
-  },
+  scrollContent: {},
   header: {
     position: 'absolute',
     top: 0,

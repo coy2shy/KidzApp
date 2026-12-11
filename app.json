@@ -18,11 +18,7 @@
         "foregroundImage": "./src/assets/images/logo.png",
         "backgroundColor": "#19B8E6"
       },
-      "package": "com.kidzmvp.learning",
-      "permissions": [
-        "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS"
-      ]
+      "package": "com.kidzmvp.learning"
     },
     "web": {
       "favicon": "./src/assets/images/logo.png"
@@ -41,7 +37,13 @@
       ],
       "expo-sqlite",
       "expo-status-bar",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
       "expo-video",
       "./plugins/withMinifyDisabled"
     ],

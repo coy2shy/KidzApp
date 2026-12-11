@@ -2,7 +2,7 @@
 import * as SQLite from 'expo-sqlite';
 import { SCHEMA, getAllMigrations } from './schema';
 import { UserProfile, ActivityProgress, Achievement, DailyStats, LearningPath } from '@/types';
-import { v4 as uuidv4 } from 'uuid';
+import { generateId } from '@/utils/id';
 
 let db: SQLite.SQLiteDatabase | null = null;
 
@@ -144,7 +144,15 @@ export async function updateUser(user: UserProfile): Promise<void> {
 
 export async function deleteUser(id: string): Promise<void> {
   const database = await initDatabase();
-  await database.runAsync('DELETE FROM users WHERE id = ?', [id]);
+  // Explicit deletes for user-owned rows (in addition to ON DELETE CASCADE,
+  // which requires PRAGMA foreign_keys = ON on this connection).
+  await database.withTransactionAsync(async () => {
+    await database.runAsync('DELETE FROM activity_progress WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM achievements WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM daily_stats WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM learning_path_progress WHERE user_id = ?', [id]);
+    await database.runAsync('DELETE FROM users WHERE id = ?', [id]);
+  });
 }
 
 // Activity progress operations
@@ -336,7 +344,7 @@ export async function saveDailyStats(userId: string, stats: DailyStats): Promise
       `INSERT INTO daily_stats (id, user_id, date, minutes_spent, activities_completed, stars_earned, streak)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
-        uuidv4(),
+        generateId(),
         userId,
         stats.date,
         stats.minutesSpent,
