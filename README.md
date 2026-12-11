@@ -1,66 +1,57 @@
 # KidzMVP Learning - Offline Educational App
 
-A modern, fully offline-capable educational app for children (Pre-K to Grade 5) built with React Native, Expo, and TypeScript.
+A modern, fully offline-capable educational app for children (Pre-K to Grade 1) built with React Native, Expo, and TypeScript.
 
 ## Features
 
-### 🎯 Core Features
+### Core Features
 - **100% Offline-First** - All content works without internet
-- **Adaptive Learning** - Activities adjust to child's level
 - **Multi-Child Profiles** - Separate progress tracking per child
-- **Parent Dashboard** - Detailed analytics and progress reports
+- **Parent Dashboard** - Progress overview and profile management
 - **No Ads, No Tracking** - COPPA compliant, privacy-first
+- **Parent Gate** - Hold-to-continue gate for sensitive actions
 
-### 📚 Educational Content
-- **ABCs & Phonics** - Letter tracing, sound matching, phonics blends
-- **Mathematics** - Counting, addition, shapes, patterns
-- **Reading** - Sight words, story time, comprehension
-- **Logic & Puzzles** - Memory games, sequences, patterns
-- **Creativity** - Drawing, music, storytelling
-- **World Knowledge** - Animals, geography, cultures
+### Educational Content (Implemented)
+- **Counting 1-10** - Number recognition and counting practice
+- **Phonics Match** - Letter-sound matching activity
+- **ABC Trace** - Letter tracing with guided strokes
 
-### 🎨 Design & UX
-- **Modern 3D-Style UI** - Depth, shadows, gradients
-- **Kid-Friendly Colors** - Vibrant, accessible palette
-- **Smooth Animations** - 60fps with Reanimated 3
-- **Haptic Feedback** - Tactile responses
-- **Voice Instructions** - Text-to-speech for pre-readers
-- **Accessibility** - Screen reader support, high contrast
-
-### 🔧 Technical Stack
-- **React Native 0.74** with **Expo 51**
+### Technical Stack
+- **React Native 0.88** with **Expo SDK 58**
 - **TypeScript** for type safety
 - **Expo Router** for file-based navigation
 - **SQLite** (expo-sqlite) for local database
 - **React Native Reanimated 3** for animations
 - **React Native Gesture Handler** for interactions
-- **Expo AV** for audio playback
+- **expo-audio** / **expo-video** for media playback
 - **Zustand** for state management
-- **React Native Skia** for 2D graphics
 
 ## Project Structure
 
 ```
 KidzApp/
 ├── app/                          # Expo Router pages
-│   ├── _layout.tsx              # Root layout
+│   ├── _layout.tsx              # Root layout with hydration gate
 │   ├── (tabs)/                  # Tab navigation
 │   │   ├── _layout.tsx          # Tab layout
 │   │   ├── index.tsx            # Home screen
-│   │   ├── learning-paths.tsx   # Learning paths
+│   │   ├── learning-paths.tsx   # Learning paths (placeholder)
 │   │   ├── activities.tsx       # All activities
 │   │   └── profile.tsx          # Profile & settings
-│   ├── activity-detail/[id].tsx # Activity detail
+│   ├── activity-detail/[id].tsx # Activity detail screen
+│   ├── onboarding.tsx           # First-run onboarding
+│   ├── user-selection.tsx       # Profile selection/creation
 │   └── parent-dashboard/        # Parent dashboard
 ├── src/
 │   ├── components/              # Reusable UI components
 │   │   ├── ActivityCard.tsx
-│   │   ├── LearningPathCard.tsx
-│   │   ├── Star.tsx
+│   │   ├── CategoryRow.tsx
 │   │   ├── Cloud.tsx
 │   │   ├── GreetingHeader.tsx
-│   │   ├── StatsBar.tsx
-│   │   └── CategoryRow.tsx
+│   │   ├── LearningPathCard.tsx
+│   │   ├── ParentGate.tsx
+│   │   ├── Star.tsx
+│   │   └── StatsBar.tsx
 │   ├── screens/                 # Screen components
 │   │   ├── HomeScreen.tsx
 │   │   ├── LearningPathsScreen.tsx
@@ -73,26 +64,27 @@ KidzApp/
 │   ├── context/                 # React Context providers
 │   │   └── AppContext.tsx
 │   ├── hooks/                   # Custom hooks
-│   │   ├── useAudio.ts
-│   │   └── useAnimations.ts
+│   │   ├── useAnimations.ts
+│   │   └── useAudio.ts
 │   ├── db/                      # Database layer
 │   │   ├── database.ts
-│   │   └── schema.ts
-│   ├── navigation/              # Navigation config
-│   │   └── AppNavigator.tsx
+│   │   ├── schema.ts
+│   │   └── storage.ts
 │   ├── styles/                  # Design system
 │   │   ├── theme.ts
 │   │   └── global.ts
 │   ├── types/                   # TypeScript types
 │   │   └── index.ts
-│   └── utils/                   # Utilities
-│       ├── helpers.ts
-│       └── storage.ts
+│   ├── utils/                   # Utilities
+│   │   ├── helpers.ts
+│   │   ├── id.ts
+│   │   └── storage.ts
 ├── assets/                      # Static assets
 │   ├── images/
-│   ├── fonts/
-│   └── animations/
-└── App.tsx                      # App entry point
+│   └── fonts/
+├── android/                     # Generated native Android project
+├── plugins/                     # Expo config plugins (empty)
+└── metro.config.js              # Metro bundler config
 ```
 
 ## Getting Started
@@ -101,7 +93,7 @@ KidzApp/
 - Node.js 18+
 - npm or yarn
 - Expo CLI: `npm install -g @expo/cli`
-- iOS Simulator (Mac) or Android Emulator
+- Android Emulator or iOS Simulator
 
 ### Installation
 
@@ -116,11 +108,11 @@ npm install
 # Start development server
 npm start
 
-# Run on iOS
-npm run ios
-
 # Run on Android
 npm run android
+
+# Run on iOS
+npm run ios
 
 # Run on Web
 npm run web
@@ -129,13 +121,14 @@ npm run web
 ### Building for Production
 
 ```bash
+# Build for Android (local)
+cd android && ./gradlew.bat assembleRelease -x :app:generateAutolinkingNewArchitectureFiles
+
 # Build for iOS
 eas build --platform ios
 
-# Build for Android
+# EAS builds
 eas build --platform android
-
-# Build for both
 eas build --platform all
 ```
 
@@ -150,13 +143,13 @@ The app uses SQLite with the following tables:
 - `app_settings` - Global app settings
 - `sync_queue` - Offline sync queue
 
+Foreign keys enabled with `ON DELETE CASCADE` for automatic cleanup.
+
 ## Offline Architecture
 
 1. **Local-First** - All reads/writes go to SQLite
-2. **Background Sync** - Queue mutations when online
-3. **Asset Bundling** - All images/audio bundled in app
-4. **Conflict Resolution** - Last-write-wins with timestamps
-5. **Data Export** - JSON export for backup
+2. **Asset Bundling** - All images bundled in app
+3. **Data Export** - JSON export for backup (planned)
 
 ## Customization
 
@@ -170,30 +163,23 @@ Edit `src/styles/theme.ts` to customize:
 - Animations
 
 ### Adding Activities
-1. Add activity data to screen components
+1. Add activity data to `ActivitiesScreen.tsx`
 2. Create new activity type in `ActivityContent` type
 3. Implement rendering in `ActivityDetailScreen`
 
-### Adding Languages
-1. Add language to `UserSettings` type
-2. Create translation files in `src/i18n/`
-3. Update `useAudio` for TTS voice selection
+## Performance
 
-## Performance Tips
-
-- Use `FlashList` for large lists
-- Memoize components with `React.memo`
-- Use `useNativeDriver: true` for animations
-- Lazy-load heavy screens
-- Bundle assets efficiently
+- Reanimated 3 worklets for 60fps animations
+- FlashList for performant lists
+- Hermes bytecode compilation
+- R8 minification enabled for release builds
 
 ## Accessibility
 
 - All interactive elements have accessibility labels
 - Supports VoiceOver/TalkBack
-- High contrast mode support
 - Scalable text sizes
-- Haptic feedback alternatives
+- Haptic feedback via expo-haptics
 
 ## Privacy & Compliance
 
@@ -201,6 +187,7 @@ Edit `src/styles/theme.ts` to customize:
 - **No Analytics** - No tracking, no third-party SDKs
 - **Local Storage Only** - Data never leaves device
 - **No Accounts Required** - Works completely anonymously
+- **Audio Permissions Removed** - No microphone/record audio permissions
 
 ## License
 
@@ -211,9 +198,9 @@ MIT License - Feel free to use for your own educational apps!
 1. Fork the repository
 2. Create feature branch
 3. Make changes
-4. Run tests: `npm test`
+4. Run checks: `npx tsc --noEmit && npm run lint`
 5. Submit PR
 
 ---
 
-Built with ❤️ for young learners everywhere!
+Built for young learners everywhere!
