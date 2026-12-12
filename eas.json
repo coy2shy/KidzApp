@@ -11,9 +11,17 @@
         "image": "latest"
       }
     },
-    "release": {
+    "preview": {
+      "distribution": "internal",
       "android": {
         "buildType": "apk",
+        "image": "latest",
+        "withoutCredentials": false
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle",
         "image": "latest"
       }
     }

@@ -27,9 +27,9 @@ function RootNavigator() {
       if (!onUserSelection) {
         router.replace('/user-selection');
       }
-    } else if (onOnboarding) {
-      // User selection is also reachable intentionally (Switch Profile),
-      // and its create/select flows navigate to the tabs explicitly.
+    } else if (onOnboarding || (onUserSelection && !state.isOnboarding)) {
+      // User has a profile selected and is on onboarding or user-selection -> go to tabs
+      // This handles both onboarding completion and new profile creation
       router.replace('/(tabs)');
     }
   }, [hydrated, state.users.length, state.currentUser, state.isOnboarding, segments, router]);
