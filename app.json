@@ -2,7 +2,7 @@
   "expo": {
     "name": "KidzMVP Learning",
     "slug": "kidzapp",
-    "version": "1.0.0",
+    "version": "0.3.0",
     "orientation": "portrait",
     "icon": "./src/assets/images/logo.png",
     "userInterfaceStyle": "light",
@@ -14,6 +14,7 @@
       "bundleIdentifier": "com.kidzmvp.learning"
     },
     "android": {
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/logo.png",
         "backgroundColor": "#19B8E6"

@@ -10,12 +10,14 @@ import { useStaggeredAnimations, useFadeIn, useSlideUp } from '@/hooks/useAnimat
 import { Star } from '@/components/Star';
 import { Cloud } from '@/components/Cloud';
 import { UserProfile } from '@/types';
+import { generateId } from '@/utils/id';
 
 // Grade type matching UserProfile
 type GradeLevel = 'prek' | 'k' | 'grade1' | 'grade2' | 'grade3' | 'grade4' | 'grade5';
 
 export default function UserSelectionScreen({ navigation }: { navigation: any }) {
   const { state, addNewUser, selectUser, completeOnboarding } = useApp();
+  const [isSaving, setIsSaving] = useState(false);
   const [newUserName, setNewUserName] = useState('');
   const [newUserGrade, setNewUserGrade] = useState<GradeLevel>('prek');
   const [newUserAvatar, setNewUserAvatar] = useState('👦');
@@ -53,10 +55,11 @@ export default function UserSelectionScreen({ navigation }: { navigation: any })
   };
 
   const handleAddProfile = async (name = newUserName, grade = newUserGrade, avatar = newUserAvatar) => {
-    if (name.trim()) {
+    if (name.trim() && !isSaving) {
+      setIsSaving(true);
       const now = new Date();
       const newUser: UserProfile = {
-        id: `user_${Date.now()}`,
+        id: generateId(),
         name: name.trim(),
         grade,
         avatar,
@@ -86,9 +89,8 @@ export default function UserSelectionScreen({ navigation }: { navigation: any })
       }
       setNewUserName('');
       setShowAddProfile(false);
-      if (!editingUser) {
-        navigation.reset({ index: 0, routes: [{ name: '(tabs)' }] });
-      }
+      // Navigation handled by redirect logic in _layout.tsx
+      setIsSaving(false);
     }
   };
 
@@ -152,6 +154,7 @@ export default function UserSelectionScreen({ navigation }: { navigation: any })
       {(showAddProfile || editingUser) && (
         <ProfileModal
           visible={true}
+          isSaving={isSaving}
           onClose={() => { setShowAddProfile(false); setEditingUser(null); setNewUserName(''); }}
           onSave={handleAddProfile}
           initialData={editingUser}
@@ -278,6 +281,7 @@ function EmptyStateItem({ onAddProfile }: { onAddProfile: () => void }) {
 
 function ProfileModal({
   visible,
+  isSaving = false,
   onClose,
   onSave,
   initialData,
@@ -425,15 +429,18 @@ function ProfileModal({
             </TouchableOpacity>
             <TouchableOpacity
               onPress={handleSave}
-              style={styles.modalSaveButton}
-              disabled={!name.trim()}
+              style={[
+                styles.modalSaveButton,
+                isSaving && styles.modalSaveButtonDisabled,
+              ]}
+              disabled={!name.trim() || isSaving}
             >
               <LinearGradient
                 colors={theme.gradients.primary as unknown as readonly [string, string, ...string[]]}
                 style={styles.modalSaveButtonGradient}
               >
                 <Text style={styles.modalSaveText}>
-                  {initialData ? 'Save Changes' : 'Create Profile'}
+                  {isSaving ? 'Creating...' : (initialData ? 'Save Changes' : 'Create Profile')}
                 </Text>
               </LinearGradient>
             </TouchableOpacity>
@@ -828,6 +835,9 @@ const styles = StyleSheet.create({
     borderRadius: theme.borderRadius.full,
     overflow: 'hidden',
     ...theme.shadows.md,
+  },
+  modalSaveButtonDisabled: {
+    opacity: 0.6,
   },
   modalSaveButtonGradient: {
     paddingVertical: theme.spacing[3],
